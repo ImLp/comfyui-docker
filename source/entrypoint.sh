@@ -31,13 +31,13 @@ done
 echo "Installing requirements for custom nodes..."
 for CUSTOM_NODE_DIRECTORY in /opt/comfyui/custom_nodes/*;
 do
-        if [ -f "$CUSTOM_NODE_DIRECTORY/requirements.txt" ];
-        then
-            CUSTOM_NODE_NAME=${CUSTOM_NODE_DIRECTORY##*/}
-            CUSTOM_NODE_NAME=${CUSTOM_NODE_NAME//[-_]/ }
-            echo "Installing requirements for $CUSTOM_NODE_NAME..."
-            pip install --requirement "$CUSTOM_NODE_DIRECTORY/requirements.txt"
-        fi
+    if [ -f "$CUSTOM_NODE_DIRECTORY/requirements.txt" ];
+    then
+        CUSTOM_NODE_NAME=${CUSTOM_NODE_DIRECTORY##*/}
+        CUSTOM_NODE_NAME=${CUSTOM_NODE_NAME//[-_]/ }
+        echo "Installing requirements for $CUSTOM_NODE_NAME..."
+        pip install --requirement "$CUSTOM_NODE_DIRECTORY/requirements.txt"
+    fi
 done
 
 # Under normal circumstances, the container would be run as the root user, which is not ideal, because the files that are created by the container in
